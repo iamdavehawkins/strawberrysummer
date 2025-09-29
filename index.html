@@ -6,59 +6,39 @@
     <title>Strawberry Summer - Dave Hawkins</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Cabin+Sketch:wght@400;700&family=Pacifico&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
-        // Parallax effect for layered elements
+        // Simplified parallax effect - respects prefers-reduced-motion
         document.addEventListener('mousemove', function(e) {
-            const parallaxElements = document.querySelectorAll('.parallax');
-            const parallaxDeep = document.querySelectorAll('.parallax-deep');
-            const parallaxShallow = document.querySelectorAll('.parallax-shallow');
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             
+            const parallaxShallow = document.querySelectorAll('.parallax-shallow');
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
             
-            parallaxElements.forEach(element => {
-                const offsetX = (x - 0.5) * 20;
-                const offsetY = (y - 0.5) * 20;
-                element.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-            });
-            
-            parallaxDeep.forEach(element => {
-                const offsetX = (x - 0.5) * 35;
-                const offsetY = (y - 0.5) * 35;
-                element.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-            });
-            
             parallaxShallow.forEach(element => {
-                const offsetX = (x - 0.5) * 10;
-                const offsetY = (y - 0.5) * 10;
+                const offsetX = (x - 0.5) * 8; // Clamped to 8px max
+                const offsetY = (y - 0.5) * 8;
                 element.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
             });
         });
 
-        // Floating animation for text and elements
+        // Simplified floating animation - respects prefers-reduced-motion
         document.addEventListener('DOMContentLoaded', function() {
-            const floatingElements = document.querySelectorAll('.floating');
-            
-            floatingElements.forEach(element => {
-                const randomX = Math.random() * 40 - 20;
-                const randomY = Math.random() * 40 - 20;
-                const randomDuration = 5 + Math.random() * 10;
-                const randomDelay = Math.random() * 5;
-                
-                element.style.animation = `float ${randomDuration}s ease-in-out ${randomDelay}s infinite alternate`;
-                element.style.transform = `translate(${randomX}px, ${randomY}px)`;
-            });
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const floatingElements = document.querySelectorAll('.floating');
+                floatingElements.forEach(element => {
+                    const randomDuration = 6 + Math.random() * 4;
+                    const randomDelay = Math.random() * 3;
+                    element.style.animation = `float ${randomDuration}s ease-in-out ${randomDelay}s infinite alternate`;
+                });
+            }
 
             // Initialize scroll reveal effect
             window.addEventListener('scroll', revealOnScroll);
             revealOnScroll(); // Check initial state
-            
-            // Initialize seed particles
-            createSeedParticles();
         });
 
-        // Reveal elements on scroll
+        // Subtle reveal elements on scroll - respects prefers-reduced-motion
         function revealOnScroll() {
             const elements = document.querySelectorAll('.reveal');
             const windowHeight = window.innerHeight;
@@ -70,241 +50,119 @@
                 }
             });
         }
-        
-        // Create floating seed particles
-        function createSeedParticles() {
-            const seedContainer = document.querySelector('.seed-container');
-            if (!seedContainer) return;
-            
-            for (let i = 0; i < 30; i++) {
-                const seed = document.createElement('div');
-                seed.className = 'seed';
-                
-                // Random position
-                seed.style.left = `${Math.random() * 100}%`;
-                seed.style.top = `${Math.random() * 100}%`;
-                
-                // Random size
-                const size = 3 + Math.random() * 5;
-                seed.style.width = `${size}px`;
-                seed.style.height = `${size}px`;
-                
-                // Random animation
-                const duration = 10 + Math.random() * 20;
-                const delay = Math.random() * 10;
-                seed.style.animation = `floatSeed ${duration}s ease-in-out ${delay}s infinite alternate`;
-                
-                seedContainer.appendChild(seed);
-            }
-        }
-        
-        // Burst animation on hover
-        document.addEventListener('DOMContentLoaded', function() {
-            const burstElements = document.querySelectorAll('.burst-on-hover');
-            
-            burstElements.forEach(element => {
-                element.addEventListener('mouseenter', function() {
-                    this.classList.add('bursting');
-                    setTimeout(() => {
-                        this.classList.remove('bursting');
-                    }, 1000);
-                });
-            });
-        });
     </script>
 </head>
 <body>
     <div class="texture-overlay"></div>
-    <div class="seed-container"></div>
     <div class="container">
-        <header class="site-header">
-            <div class="dh-logo parallax-shallow">
-                <a href="#" id="randomSongLink" style="position: relative; display: inline-block;">
-                    <img src="Logo.png" alt="Dave Hawkins Logo">
-                    <div class="jump-text">jump through time</div>
-                    <div class="emoji-arrow">↙️</div>
-                </a>
-            </div>
+        <main>
+            <!-- Hero Section -->
+            <header class="hero-section">
+                <h1 class="title">STRAWBERRY SUMMER</h1>
+                
+                <figure class="album-art-frame parallax-shallow">
+                    <img src="Strawberry Summer - Album Art Simple.jpg" alt="Strawberry Summer cover art" class="album-art">
+                </figure>
+                
+                <!-- Minimal fruit motifs -->
+                <div class="fruit-motifs">
+                    <span class="fruit-icon floating">🍓</span>
+                    <span class="fruit-icon floating">🍑</span>
+                </div>
+                
+                <!-- CTA Buttons Row -->
+                <div class="cta-row">
+                    <a href="https://open.spotify.com/track/5pGtnfN61RAYLBpTJW4BHH?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=24ee07ab23c94de9" class="cta-button" target="_blank" rel="noopener">
+                        <svg class="cta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
+                            <path fill="currentColor" d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 30.6 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/>
+                        </svg>
+                        Spotify
+                    </a>
+                    <a href="https://music.apple.com/us/album/strawberry-summer-single/1707644050" class="cta-button" target="_blank" rel="noopener">
+                        <svg class="cta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                            <path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+                        </svg>
+                        Apple Music
+                    </a>
+                    <a href="https://music.youtube.com/watch?v=b_s-VMr4q0g&si=NhECbL9SLz8wJSC4" class="cta-button" target="_blank" rel="noopener">
+                        <svg class="cta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                            <path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
+                        </svg>
+                        YouTube Music
+                    </a>
+                    <a href="https://iamdavehawkins.bandcamp.com/track/strawberry-summer" class="cta-button" target="_blank" rel="noopener">
+                        <svg class="cta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/>
+                        </svg>
+                        Bandcamp
+                    </a>
+                </div>
+            </header>
             
-            <div class="logo parallax">
-                <img src="Strawberry Summer - Album Art Simple.jpg" alt="Strawberry Summer - Dave Hawkins" class="album-art burst-on-hover">
-            </div>
-            <h1 class="title">STRAWBERRY SUMMER</h1>
-            <div class="emoji-scatter">
-                <span class="emoji floating">🍓</span>
-                <span class="emoji floating">🍑</span>
-                <span class="emoji floating">🥭</span>
-                <span class="emoji floating">🍉</span>
-                <span class="emoji floating">🍓</span>
-                <span class="emoji floating">🍑</span>
-                <span class="emoji floating">🥭</span>
-                <span class="emoji floating">🍉</span>
-            </div>
-            <div class="summer-emoji-burst">
-                <span class="summer-emoji">🌞</span>
-                <span class="summer-emoji">😎</span>
-                <span class="summer-emoji">👙</span>
-                <span class="summer-emoji">🩱</span>
-                <span class="summer-emoji">🚲</span>
-                <span class="summer-emoji">🌴</span>
-                <span class="summer-emoji">🕶️</span>
-                <span class="summer-emoji">🌻</span>
-                <span class="summer-emoji">🏖️</span>
-                <span class="summer-emoji">🍦</span>
-            </div>
-        </header>
+            <div class="section-divider"></div>
 
-        <section class="intro reveal">
-            <div class="gif-container parallax-deep">
-                <img src="Strawberry Summer.gif" alt="Strawberry Summer Animation" class="main-gif">
-            </div>
+            <!-- Motion Section -->
+            <section class="motion-section reveal">
+                <figure class="motion-content">
+                    <img src="Strawberry Summer.gif" alt="Strawberry Summer animation" class="main-gif" loading="lazy">
+                </figure>
+                
+                <div class="video-embed">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/xFu3cpPFpOA" title="Strawberry Summer - Music Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </section>
             
-            <div class="lyric-fragment fragment-right">
-                <p class="floating accent-color-1">strawberry summer with you</p>
-            </div>
-        </section>
-
-        <section class="fruit-section strawberry-section reveal">
-            <div class="fruit-bg">
-                <span class="fruit-emoji floating">🍓</span>
-                <span class="fruit-emoji floating">🍓</span>
-                <span class="fruit-emoji floating">🍓</span>
-            </div>
-            <div class="lyric-container">
-                <h2 class="section-title">strawberry summer <span class="fruit-emoji floating">🍓</span></h2>
-                <div class="lyrics">
-                    <p class="lyric-line floating">I wanna be in a strawberry summer with you <span class="fruit-emoji floating">🍓</span></p>
-                    <div class="gif-accent parallax"><img src="Strawberry Summer 2.gif" alt="Strawberry Animation" class="accent-gif"></div>
-                    <p class="lyric-line floating">I wanna be in the sun <span class="summer-emoji">🌞</span></p>
-                    <p class="lyric-line floating">We can cut 'em up but I don't really think we need to <span class="fruit-emoji floating">🍓</span></p>
-                    <p class="lyric-line floating">Just eat 'em one by one <span class="fruit-emoji floating">🍓</span></p>
+            <div class="section-divider"></div>
+            
+            <!-- From the Song Section -->
+            <section class="lyrics-section reveal">
+                
+                <blockquote class="lyric-excerpt">
+                    I wanna be in a strawberry summer with you<br>
+                    I wanna be in the sun<br>
+                    We can cut 'em up but I don't really think we need to<br>
+                    Just eat 'em one by one
+                </blockquote>
+                
+                <!-- Minimal floating elements -->
+                <div class="floating-accents">
+                    <span class="accent-fruit floating">🍓</span>
+                    <span class="accent-fruit floating">🍑</span>
+                    <span class="accent-fruit floating">🍉</span>
+                    <span class="accent-fruit floating">🥭</span>
                 </div>
-            </div>
-        </section>
-        
-        <div class="phrase-float floating parallax-shallow accent-color-2">one by one</div>
+            </section>
+            
+            <div class="section-divider"></div>
 
-        <section class="streaming-links reveal">
-            <h2 class="section-title">Listen Now</h2>
-            <div class="links-container">
-                <a href="https://open.spotify.com/track/5pGtnfN61RAYLBpTJW4BHH?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=24ee07ab23c94de9" class="link-item" target="_blank">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
-                        <path fill="currentColor" d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 30.6 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/>
-                    </svg>
-                    SPOTIFY
-                </a>
-                <a href="https://music.apple.com/us/album/strawberry-summer-single/1707644050" class="link-item" target="_blank">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-                        <path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-                    </svg>
-                    APPLE MUSIC
-                </a>
-                <a href="https://music.youtube.com/watch?v=b_s-VMr4q0g&si=NhECbL9SLz8wJSC4" class="link-item" target="_blank">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-                        <path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
-                    </svg>
-                    YOUTUBE MUSIC
-                </a>
-                <a href="https://iamdavehawkins.bandcamp.com/track/strawberry-summer" class="link-item" target="_blank">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path fill="currentColor" d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/>
-                    </svg>
-                    BANDCAMP
-                </a>
-            </div>
-        </section>
-
-        <section class="video-highlight reveal">
-            <div class="video-container">
-                <h3 class="video-title">Music Video</h3>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/xFu3cpPFpOA" title="Strawberry Summer - Music Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <div class="phrase-float floating parallax-shallow accent-color-3">bash 'em open</div>
-
-        <section class="fruit-section peach-section reveal">
-            <div class="fruit-bg">
-                <span class="fruit-emoji floating">🍑</span>
-                <span class="fruit-emoji floating">🍑</span>
-                <span class="fruit-emoji floating">🍑</span>
-            </div>
-            <div class="lyric-container">
-                <h2 class="section-title">peach tree summer <span class="fruit-emoji floating">🍑</span></h2>
-                <div class="lyrics">
-                    <p class="lyric-line floating">I wanna be in a peach tree summer with you <span class="fruit-emoji floating">🍑</span></p>
-                    <div class="gif-accent parallax"><img src="Strawberry Summer 3.gif" alt="Peach Animation" class="accent-gif"></div>
-                    <p class="lyric-line floating">I wanna sit in the shade <span class="summer-emoji">🌴</span></p>
-                    <p class="lyric-line floating">We can pick them off and bake a pretty peach pie with them <span class="fruit-emoji floating">🍑</span></p>
-                    <p class="lyric-line floating">We won't forget whipped cream <span class="summer-emoji">🍦</span></p>
-                </div>
-            </div>
-        </section>
-
-        <div class="phrase-float floating parallax-shallow accent-color-1">pretty peach pie</div>
-
-        <section class="fruit-section watermelon-section reveal">
-            <div class="fruit-bg">
-                <span class="fruit-emoji floating">🍉</span>
-                <span class="fruit-emoji floating">🍉</span>
-                <span class="fruit-emoji floating">🍉</span>
-            </div>
-            <div class="lyric-container">
-                <h2 class="section-title">watermelon summer <span class="fruit-emoji floating">🍉</span></h2>
-                <div class="lyrics">
-                    <p class="lyric-line floating">I wanna be in a watermelon summer with you <span class="fruit-emoji floating">🍉</span></p>
-                    <p class="lyric-line floating">I wanna eat 'em off the vine <span class="summer-emoji">🏖️</span></p>
-                    <p class="lyric-line floating">We can bash em open, spit out the seeds <span class="fruit-emoji floating">🍉</span> and grow new ones</p>
-                    <p class="lyric-line floating">Leave behind the rind <span class="fruit-emoji floating">🍉</span></p>
-                </div>
-            </div>
-        </section>
-
-        <div class="phrase-float floating parallax-shallow accent-color-4">leave behind the rind</div>
-
-        <section class="fruit-section mango-section reveal">
-            <div class="fruit-bg">
-                <span class="fruit-emoji floating">🥭</span>
-                <span class="fruit-emoji floating">🥭</span>
-                <span class="fruit-emoji floating">🥭</span>
-            </div>
-            <div class="lyric-container">
-                <h2 class="section-title">mango summer <span class="fruit-emoji floating">🥭</span></h2>
-                <div class="lyrics">
-                    <p class="lyric-line floating">I wanna be in a mango summer with you <span class="fruit-emoji floating">🥭</span></p>
-                    <p class="lyric-line floating">I wanna travel far and wide <span class="summer-emoji">🚲</span></p>
-                    <p class="lyric-line floating">We can argue about how to cut a mango up but <span class="fruit-emoji floating">🥭</span></p>
-                    <p class="lyric-line floating">It doesn't change what's inside <span class="fruit-emoji floating">🥭</span></p>
-                </div>
-            </div>
-        </section>
-
-        <div class="phrase-float floating parallax-shallow accent-color-5">it doesn't change what's inside</div>
-
-        <section class="newsletter reveal">
-            <div class="newsletter-form">
+            <!-- Email List Section -->
+            <section class="newsletter-section reveal">
+                <h2 class="newsletter-title">email list</h2>
+                <p class="newsletter-subtitle">new songs, shows, and occasional field notes</p>
+                
                 <form
                   action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins"
                   method="post"
                   target="popupwindow"
                   onsubmit="window.open('https://newsletter.iamdavehawkins.com', 'popupwindow')"
-                  class="embeddable-buttondown-form"
+                  class="newsletter-form"
                 >
-                  <label for="bd-email">Subscribe to the newsletter</label>
+                  <label for="bd-email" class="visually-hidden">Email address</label>
                   <input
                     type="email"
                     name="email"
                     id="bd-email"
                     placeholder="your@email.com"
+                    required
                   />
                   <input type="hidden" value="1" name="embed" />
-                  <input type="submit" value="Subscribe" />
+                  <button type="submit" class="newsletter-button">Subscribe</button>
                 </form>
-            </div>
-        </section>
+            </section>
+        </main>
 
         <footer class="site-footer">
-            <p>&copy; <script>document.write(new Date().getFullYear());</script> Dave Hawkins | <a href="https://iamdavehawkins.com" style="color: #999999; text-decoration: none;">iamdavehawkins.com</a></p>
+            <p>&copy; <script>document.write(new Date().getFullYear());</script> Dave Hawkins | <a href="https://links.iamdavehawkins.com">links.iamdavehawkins.com</a></p>
         </footer>
     <script>
         document.getElementById('randomSongLink').addEventListener('click', function(e) {
